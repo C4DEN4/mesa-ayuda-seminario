@@ -73,7 +73,7 @@ def create_app(config=None) -> Flask:
             session["csrf"] = secrets.token_urlsafe(32)
         if request.method in ("POST", "PUT", "PATCH", "DELETE"):
             token = request.headers.get("X-CSRF-Token") or request.form.get("csrf", "")
-            if not secrets.compare_digest(str(token), session["csrf"]):
+            if not secrets.compare_digest(str(token).encode("utf-8"), session["csrf"].encode("utf-8")):
                 abort(400, description="Token CSRF inválido; recargue la página")
 
     @app.after_request
