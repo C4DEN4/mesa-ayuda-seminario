@@ -1,6 +1,6 @@
 # Trazabilidad de requisitos a pruebas automatizadas
 
-La especificación de requisitos separa necesidades de S2 y decisiones derivadas que requieren entrevista. Esta tabla conecta los criterios del prototipo con pruebas reales del repositorio; el resultado de la última ejecución debe consultarse en [evidencias](../evidencias/).
+La especificación vigente 1.3 usa S2 como fuente documental y distingue las citas simuladas del Anexo A de la entrevista con cliente o compañero pendiente en P-01. Esta tabla conecta los criterios del prototipo con pruebas reales del repositorio; las pruebas de software no validan las respuestas ficticias ni sustituyen la entrevista. El resultado de la última ejecución debe consultarse en [evidencias](../evidencias/).
 
 | Historia o RNF | Casos y evidencia ejecutable |
 | --- | --- |

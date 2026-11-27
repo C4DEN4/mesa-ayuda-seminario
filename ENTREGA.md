@@ -10,7 +10,7 @@ Ejecuciones verificables: [GitHub Actions](https://github.com/C4DEN4/mesa-ayuda-
 
 | Semana | Producto | Ubicación |
 |---|---|---|
-| 3 | Requisitos con ocho secciones, nueve HU, criterios, RNF y trazabilidad | [PDF](docs/semana3/Cadena_Barrera_David_Juliam_S3_Requisitos.pdf) · [Word](docs/semana3/Cadena_Barrera_David_Juliam_S3_Requisitos.docx) |
+| 3 | Informe vigente 1.3 con ocho secciones, nueve HU, criterios, RNF, trazabilidad y Anexo A simulado | [PDF](docs/semana3/Cadena_Barrera_David_Juliam_S3_Requisitos_v1.3.pdf) · [Word](docs/semana3/Cadena_Barrera_David_Juliam_S3_Requisitos_v1.3.docx) |
 | 3 | Bitácora de prompts y verificación documental | [PDF](docs/semana3/Cadena_Barrera_David_Juliam_S3_Bitacora.pdf) · [Word](docs/semana3/Cadena_Barrera_David_Juliam_S3_Bitacora.docx) |
 | 4 | Diseño, matriz, ADR, C4, modelo y API | [PDF](docs/semana4/Cadena_Barrera_David_Juliam_S4_Diseno.pdf) · [Word](docs/semana4/Cadena_Barrera_David_Juliam_S4_Diseno.docx) |
 | 5 | Funcionalidad HU-01, pruebas previas, implementación y refactor | [Índice S5](docs/semana5/README.md) · [Contrato](README.md#funcionalidad-de-la-semana-5) · [Bitácora](bitacora_ia.md) |
@@ -57,7 +57,8 @@ La publicación del código en GitHub sí se realizó.
    autorización antes de grabar o usar la transcripción con IA. La Actividad 2 de S2
    contiene la propuesta, no una entrevista. Se preparó el [guion](docs/semana3/guion_entrevista.md).
 2. Validar roles, límites, estados y objetivos técnicos. Las citas actuales se identifican
-   como citas de la propuesta; no se presentan como palabras de un cliente entrevistado.
+   como citas simuladas del Anexo A derivado de la propuesta; no se presentan como palabras
+   de un cliente entrevistado. La versión vigente del informe es la 1.3.
 3. Contrastar el informe con `informe_final_integrador.md` del docente si se obtiene:
    la plantilla mencionada por la guía no estaba entre los archivos recibidos.
 4. Revisar el código y los documentos para poder explicarlos y asumir sus decisiones.

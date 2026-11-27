@@ -12,3 +12,4 @@ tmp/
 build/
 *.egg-info/
 coverage.xml
+~$*.docx

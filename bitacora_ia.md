@@ -161,12 +161,27 @@ de una conversación anterior que no está disponible.
 - **Verificación:** PDFs y fuentes en `docs/semana7/`, control de entrega y guion de 10 minutos.
 - **Commit relacionado:** commit documental de informe final y sustentación.
 
+### Entrada 14 Aclaración del caso simulado de semana 3
+
+- **Fecha:** 2026-11-27.
+- **Prompt o sugerencia:** «Haz esos ajustes en el informe de la semana 3 y revisa
+  que el Anexo A y la tabla de necesidades mantengan la misma aclaración. Actualiza
+  también los documentos en el repositorio».
+- **Decisión:** Aceptada con cambios.
+- **Por qué:** la versión 1.2 editada por el estudiante añadía un caso simulado,
+  mientras que la tabla aún presentaba citas de la propuesta. La versión 1.3
+  distingue la fuente documental S2 y las citas simuladas, sin acreditar P-01.
+- **Verificación:** siete fragmentos cotejados con sus respuestas A-01 a A-07,
+  Word y Markdown sincronizados, PDF de nueve páginas inspeccionado y enlaces
+  actualizados. El original 1.2 se conservó intacto.
+- **Commit relacionado:** `docs: unificar aclaracion del caso simulado en semana 3`.
+
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---:|
 | Aceptadas | 7 |
-| Aceptadas con cambios | 4 |
+| Aceptadas con cambios | 5 |
 | Rechazadas | 2 |
 
 ## Errores que atraparon las pruebas
