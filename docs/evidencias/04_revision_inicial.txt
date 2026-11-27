@@ -1,0 +1,401 @@
+..........................F.................F...........F......F         [100%]
+================================== FAILURES ===================================
+________________ test_pagina_fuera_de_rango_sqlite_se_rechaza _________________
+
+login = <function login.<locals>.authenticate at 0x000002795F479800>
+
+    
+>   def test_pagina_fuera_de_rango_sqlite_se_rechaza(login):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 500 == 400
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+E    +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = get('/api/tickets?page=999999999999999999999999999999')
+E    +      where get = <FlaskClient <Flask 'mesa_ayuda.app'>>.get
+E    +        where <FlaskClient <Flask 'mesa_ayuda.app'>> = <function login.<locals>.authenticate at 0x000002795F479800>()
+
+tests\test_api.py:170: AssertionError
+------------------------------ Captured log call ------------------------------
+ERROR    mesa_ayuda.app:app.py:108 Error no controlado
+Traceback (most recent call last):
+  File "C:\Users\DAVID CADENA\Desktop\seminario\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\DAVID CADENA\Desktop\seminario\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\DAVID CADENA\Desktop\seminario\mesa-ayuda\mesa_ayuda\app.py", line 62, in wrapped
+    return view(*args, **kwargs)
+  File "C:\Users\DAVID CADENA\Desktop\seminario\mesa-ayuda\mesa_ayuda\app.py", line 206, in api_tickets
+    return jsonify(items=service.list_tickets(g.user, *filters()), page=filters()[3])
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID CADENA\Desktop\seminario\mesa-ayuda\mesa_ayuda\service.py", line 39, in list_tickets
+    rows = get_db().execute(
+           ~~~~~~~~~~~~~~~~^
+        """SELECT * FROM tickets
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        (actor["role"], actor["id"], estado, estado, prioridad, prioridad, q, q, (page - 1) * 25),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+OverflowError: Python int too large to convert to SQLite INTEGER
+_____________ test_csrf_no_ascii_se_rechaza_con_error_controlado ______________
+
+login = <function login.<locals>.authenticate at 0x000002795F518360>
+
+    def test_csrf_no_ascii_se_rechaza_con_error_controlado(login):
+        client = login()
+>       assert client.post("/api/tickets", headers={"X-CSRF-Token": "�"}, json={}).status_code == 400
+E       AssertionError: assert 500 == 400
+E        +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+E        +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = post('/api/tickets', headers={'X-CSRF-Token': '�'}, json={})
+E        +      where post = <FlaskClient <Flask 'mesa_ayuda.app'>>.post
+
+tests\test_security.py:35: AssertionError
+------------------------------ Captured log call ------------------------------
+ERROR    mesa_ayuda.app:app.py:108 Error no controlado
+Traceback (most recent call last):
+  File "C:\Users\DAVID CADENA\Desktop\seminario\.venv\Lib\site-packages\flask\app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "C:\Users\DAVID CADENA\Desktop\seminario\.venv\Lib\site-packages\flask\app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "C:\Users\DAVID CADENA\Desktop\seminario\mesa-ayuda\mesa_ayuda\app.py", line 76, in load_user
+    if not secrets.compare_digest(str(token), session["csrf"]):
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+______________________ test_host_no_confiable_rechazado _______________________
+
+self = <Flask 'mesa_ayuda.app'>
+
+    def full_dispatch_request(self) -> Response:
+        """Dispatches the request and on top of that performs request
+        pre and postprocessing as well as HTTP exception catching and
+        error handling.
+    
+        .. versionadded:: 0.7
+        """
+        self._got_first_request = True
+    
+        try:
+            request_started.send(self, _async_wrapper=self.ensure_sync)
+            rv = self.preprocess_request()
+            if rv is None:
+>               rv = self.dispatch_request()
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+..\.venv\Lib\site-packages\flask\app.py:917: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\flask\app.py:891: in dispatch_request
+    self.raise_routing_exception(req)
+..\.venv\Lib\site-packages\flask\app.py:500: in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\ctx.py:323: in __init__
+    self.url_adapter = app.create_url_adapter(self.request)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\app.py:450: in create_url_adapter
+    request.host = get_host(request.environ, request.trusted_hosts)  # pyright: ignore
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\werkzeug\wsgi.py:120: in get_host
+    return _sansio_utils.get_host(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scheme = 'http', host_header = 'atacante.invalid', server = ('localhost', 80)
+trusted_hosts = ['localhost', '127.0.0.1']
+
+    def get_host(
+        scheme: str,
+        host_header: str | None,
+        server: tuple[str, int | None] | None = None,
+        trusted_hosts: t.Collection[str] | None = None,
+    ) -> str:
+        """Get and validate a request's ``host:port`` based on the given values.
+    
+        The ``Host`` header sent by the client is preferred. Otherwise, the server's
+        configured address is used. The port is omitted if it matches the standard
+        HTTP or HTTPS ports.
+    
+        The value is passed through :func:`host_is_trusted`. The host must be made
+        up of valid characters, but this does not check validity beyond that. If a
+        list of trusted domains is given, the domain must match one.
+    
+        If the host header is not available, such as for HTTP/0.9 and 1.0, or it has
+        invalid characters, the empty string is returned. Subdomain and host
+        routing, and external URL building, will not work in these cases.
+    
+        :param scheme: The protocol of the request. Used to omit the standard ports
+            80 and 443.
+        :param host_header: The ``Host`` header value.
+        :param server: The server's configured address ``(host, port)``. The server
+            may be using a Unix socket and give ``(path, None)``; this is ignored as
+            it would not produce a useful host value.
+        :param trusted_hosts: A list of trusted domains to match. These should
+            already be IDNA encoded, but will be encoded if needed. The port is
+            ignored for this check. If a name starts with a dot it will match as a
+            suffix, accepting all subdomains. If empty or ``None``, all domains are
+            allowed.
+    
+        :return: Host, with port if necessary.
+        :raise .SecurityError: If the host is not trusted.
+    
+        .. versionchanged:: 3.1.8
+            The empty string is again returned if no host header value is available,
+            or if the characters are invalid.
+    
+        .. versionchanged:: 3.1.7
+            The characters of the host value are validated. The empty string is no
+            longer allowed if no header value is available.
+    
+        .. versionchanged:: 3.2
+            When using the server address, Unix sockets are ignored.
+    
+        .. versionchanged:: 3.1.3
+            If ``SERVER_NAME`` is IPv6, it is wrapped in ``[]``.
+        """
+        if host_header is not None:
+            host = host_header
+        # The port server[1] will be None for a Unix socket. Ignore in that case.
+        elif server is not None and server[1] is not None:
+            host = server[0]
+    
+            # If SERVER_NAME is IPv6, wrap it in [] to match Host header.
+            # Check for : because domain or IPv4 can't have that.
+            if ":" in host and host[0] != "[":
+                host = f"[{host}]"
+    
+            host = f"{host}:{server[1]}"
+        else:
+            # Pass through empty host from HTTP/0.9 and 1.0.
+            return ""
+    
+        if scheme in {"http", "ws"}:
+            host = host.removesuffix(":80")
+        elif scheme in {"https", "wss"}:
+            host = host.removesuffix(":443")
+    
+        if not host_is_trusted(host, trusted_hosts):
+            if trusted_hosts:
+>               raise SecurityError(f"Host {host!r} is not trusted.")
+E               werkzeug.exceptions.SecurityError: 400 Bad Request: Host 'atacante.invalid' is not trusted.
+
+..\.venv\Lib\site-packages\werkzeug\sansio\utils.py:154: SecurityError
+
+During handling of the above exception, another exception occurred:
+
+client = <FlaskClient <Flask 'mesa_ayuda.app'>>
+
+    def test_host_no_confiable_rechazado(client):
+>       assert client.get("/health", headers={"Host": "atacante.invalid"}).status_code == 400
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_security.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\werkzeug\test.py:1166: in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\.venv\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\app.py:802: in handle_user_exception
+    return self.handle_http_exception(e)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\app.py:777: in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mesa_ayuda\app.py:112: in errors
+    return render_template("error.html", message=message, status=status), status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\templating.py:151: in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\flask\templating.py:132: in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\jinja2\environment.py:1295: in render
+    self.environment.handle_exception()
+..\.venv\Lib\site-packages\jinja2\environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+mesa_ayuda\templates\error.html:1: in top-level template code
+    {% extends 'base.html' %}{% block title %}Revisar solicitud{% endblock %}{% block content %}<section class="card error-card"><p class="eyebrow">SOLICITUD {{ status }}</p><h1>No pudimos completar esta acci\xf3n</h1><p role="alert">{{ message }}</p><a class="button" href="{{ url_for('index') }}">Volver al inicio \u2192</a><p class="fine-print">Puedes volver a la p\xe1gina anterior de tu navegador para revisar los datos.</p></section>{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+mesa_ayuda\templates\base.html:5: in top-level template code
+    <link rel="stylesheet" href="{{ url_for('static',filename='app.css') }}"></head>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Flask 'mesa_ayuda.app'>, endpoint = 'static', _anchor = None
+_method = None, _scheme = None, _external = False
+values = {'filename': 'app.css'}
+
+    def url_for(
+        self,
+        /,
+        endpoint: str,
+        *,
+        _anchor: str | None = None,
+        _method: str | None = None,
+        _scheme: str | None = None,
+        _external: bool | None = None,
+        **values: t.Any,
+    ) -> str:
+        """Generate a URL to the given endpoint with the given values.
+    
+        This is called by :func:`flask.url_for`, and can be called
+        directly as well.
+    
+        An *endpoint* is the name of a URL rule, usually added with
+        :meth:`@app.route() <route>`, and usually the same name as the
+        view function. A route defined in a :class:`~flask.Blueprint`
+        will prepend the blueprint's name separated by a ``.`` to the
+        endpoint.
+    
+        In some cases, such as email messages, you want URLs to include
+        the scheme and domain, like ``https://example.com/hello``. When
+        not in an active request, URLs will be external by default, but
+        this requires setting :data:`SERVER_NAME` so Flask knows what
+        domain to use. :data:`APPLICATION_ROOT` and
+        :data:`PREFERRED_URL_SCHEME` should also be configured as
+        needed. This config is only used when not in an active request.
+    
+        Functions can be decorated with :meth:`url_defaults` to modify
+        keyword arguments before the URL is built.
+    
+        If building fails for some reason, such as an unknown endpoint
+        or incorrect values, the app's :meth:`handle_url_build_error`
+        method is called. If that returns a string, that is returned,
+        otherwise a :exc:`~werkzeug.routing.BuildError` is raised.
+    
+        :param endpoint: The endpoint name associated with the URL to
+            generate. If this starts with a ``.``, the current blueprint
+            name (if any) will be used.
+        :param _anchor: If given, append this as ``#anchor`` to the URL.
+        :param _method: If given, generate the URL associated with this
+            method for the endpoint.
+        :param _scheme: If given, the URL will have this scheme if it
+            is external.
+        :param _external: If given, prefer the URL to be internal
+            (False) or require it to be external (True). External URLs
+            include the scheme and domain. When not in an active
+            request, URLs are external by default.
+        :param values: Values to use for the variable parts of the URL
+            rule. Unknown keys are appended as query string arguments,
+            like ``?a=b&c=d``.
+    
+        .. versionadded:: 2.2
+            Moved from ``flask.url_for``, which calls this method.
+        """
+        req_ctx = _cv_request.get(None)
+    
+        if req_ctx is not None:
+            url_adapter = req_ctx.url_adapter
+            blueprint_name = req_ctx.request.blueprint
+    
+            # If the endpoint starts with "." and the request matches a
+            # blueprint, the endpoint is relative to the blueprint.
+            if endpoint[:1] == ".":
+                if blueprint_name is not None:
+                    endpoint = f"{blueprint_name}{endpoint}"
+                else:
+                    endpoint = endpoint[1:]
+    
+            # When in a request, generate a URL without scheme and
+            # domain by default, unless a scheme is given.
+            if _external is None:
+                _external = _scheme is not None
+        else:
+            app_ctx = _cv_app.get(None)
+    
+            # If called by helpers.url_for, an app context is active,
+            # use its url_adapter. Otherwise, app.url_for was called
+            # directly, build an adapter.
+            if app_ctx is not None:
+                url_adapter = app_ctx.url_adapter
+            else:
+                url_adapter = self.create_url_adapter(None)
+    
+            if url_adapter is None:
+                raise RuntimeError(
+                    "Unable to build URLs outside an active request"
+                    " without 'SERVER_NAME' configured. Also configure"
+                    " 'APPLICATION_ROOT' and 'PREFERRED_URL_SCHEME' as"
+                    " needed."
+                )
+    
+            # When outside a request, generate a URL with scheme and
+            # domain by default.
+            if _external is None:
+                _external = True
+    
+        # It is an error to set _scheme when _external=False, in order
+        # to avoid accidental insecure URLs.
+        if _scheme is not None and not _external:
+            raise ValueError("When specifying '_scheme', '_external' must be True.")
+    
+        self.inject_url_defaults(endpoint, values)
+    
+        try:
+>           rv = url_adapter.build(  # type: ignore[union-attr]
+                 ^^^^^^^^^^^^^^^^^
+                endpoint,
+                values,
+                method=_method,
+                url_scheme=_scheme,
+                force_external=_external,
+            )
+E           AttributeError: 'NoneType' object has no attribute 'build'
+
+..\.venv\Lib\site-packages\flask\app.py:1110: AttributeError
+______________ test_formulario_asignacion_sin_valor_devuelve_400 ______________
+
+login = <function login.<locals>.authenticate at 0x000002795F4216C0>
+csrf = <function csrf.<locals>.headers at 0x000002795F4239C0>
+ticket = {'asunto': 'VPN sin conexi�n', 'created_at': '2026-11-27T03:53:19Z', 'descripcion': 'El equipo de pruebas no conecta a VPN', 'estado': 'abierto', ...}
+
+    def test_formulario_asignacion_sin_valor_devuelve_400(login, csrf, ticket):
+        client = login("coordinador")
+        response = client.post(f"/tickets/{ticket['id']}/actualizar", headers=csrf(client), data={
+            "accion": "asignacion", "version": 1
+        })
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+
+tests\test_web.py:53: AssertionError
+------------------------------ Captured log call ------------------------------
+ERROR    mesa_ayuda.app:app.py:108 Error no controlado
+Traceback (most recent call last):
+  File "C:\Users\DAVID CADENA\Desktop\seminario\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\DAVID CADENA\Desktop\seminario\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\DAVID CADENA\Desktop\seminario\mesa-ayuda\mesa_ayuda\app.py", line 62, in wrapped
+    return view(*args, **kwargs)
+  File "C:\Users\DAVID CADENA\Desktop\seminario\mesa-ayuda\mesa_ayuda\app.py", line 193, in update_web
+    value = int(value)
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+=========================== short test summary info ===========================
+FAILED tests/test_api.py::test_pagina_fuera_de_rango_sqlite_se_rechaza - Asse...
+FAILED tests/test_security.py::test_csrf_no_ascii_se_rechaza_con_error_controlado
+FAILED tests/test_security.py::test_host_no_confiable_rechazado - AttributeEr...
+FAILED tests/test_web.py::test_formulario_asignacion_sin_valor_devuelve_400
+4 failed, 60 passed in 21.69s

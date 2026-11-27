@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Mesa de ayuda{% endblock %} · Soporte</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='app.css') }}"></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">m</span> mesa<span class="brand-light">deayuda</span></a>
+<span class="environment">PROTOTIPO ACADÉMICO</span>
+{% if g.user %}<div class="account"><span>{{ g.user.username }} <small>{{ g.user.role }}</small></span>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="quiet" type="submit">Salir ↗</button></form></div>{% endif %}</header>
+<div class="shell">
+{% if g.user %}<aside class="sidebar"><p class="nav-label">ESPACIO DE TRABAJO</p>
+<a class="nav-item" href="{{ url_for('index') }}"><span aria-hidden="true">▦</span> Incidentes</a>
+{% if g.user.role in ('solicitante','coordinador') %}<a class="nav-item" href="{{ url_for('new_ticket') }}"><span aria-hidden="true">＋</span> Registrar incidente</a>{% endif %}
+<div class="sidebar-note"><span class="live-dot"></span> Seguimiento en un solo lugar<p>Prioriza, asigna y resuelve con un historial de cada cambio.</p></div>
+<div class="privacy-note">Solo datos de demostración.<br>No ingreses datos sensibles.</div></aside>{% endif %}
+<main id="contenido" class="main {% if not g.user %}unauthenticated{% endif %}">{% block content %}{% endblock %}</main></div>
+<footer>Seminario de ingeniería de software <span>IA como apoyo al desarrollo · Decisiones verificadas con pruebas</span></footer>
+</body></html>
