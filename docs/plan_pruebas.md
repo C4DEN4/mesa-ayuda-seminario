@@ -56,6 +56,20 @@ El rojo fue un error de importación por ausencia de la implementación, no una 
 Los resultados finales se consultan en las evidencias posteriores y en GitHub Actions; no se deduce
 el estado del pipeline a partir del resultado local.
 
+## Medición local de RNF 02 y recuperación
+
+La ejecución registrada en [11_operacion.json](evidencias/11_operacion.json) cargó 1000 tickets y 1000
+eventos sintéticos en una base temporal. Treinta peticiones GET secuenciales a la primera página por
+Flask test_client devolvieron 25 registros cada una; la mediana fue 0,00130675 s y el máximo
+0,0025889 s. Todas cumplieron el objetivo local de menos de dos segundos. La medida incluye WSGI,
+consulta y serialización; excluye red, TLS, navegador y concurrencia. No es una prueba de carga pública.
+
+El mismo ensayo creó una copia mediante sqlite3.backup y la reabrió en otro archivo. Conservó los
+conteos de tickets y eventos, obtuvo `integrity_check = ok` y recuperó la primera página y un historial
+de muestra. Copiar, reabrir y verificar tardó 0,1553794 s; ese valor no es un RTO de producción ni prueba
+la recuperación de claves o permisos del equipo. Reproducir con `python scripts/verificar_operacion.py`.
+La base original del proyecto no se modificó.
+
 ## Revisión manual de aceptación
 
 Antes de utilizar datos reales, un cliente o compañero valida los términos, permisos, prioridades y cierre.

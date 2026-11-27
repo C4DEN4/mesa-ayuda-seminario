@@ -1,0 +1,79 @@
+{
+  "ejecutado_utc": "2026-11-27T04:04:50.147092+00:00",
+  "python": "3.13.2",
+  "sistema": "Windows",
+  "rendimiento": {
+    "requisito": "RNF-02",
+    "metodo": "GET /api/tickets?page=1 mediante Flask test_client WSGI local sin red",
+    "tickets_cargados": 1000,
+    "registros_por_respuesta": 25,
+    "repeticiones_secuenciales": 30,
+    "calentamiento_previo": false,
+    "umbral_estricto_segundos": 2.0,
+    "min_segundos": 0.001099000102840364,
+    "p50_segundos": 0.001306750054936856,
+    "max_segundos": 0.002588899922557175,
+    "muestras_segundos": [
+      0.002588899922557175,
+      0.0013755999971181154,
+      0.0012200999772176147,
+      0.0012045999756082892,
+      0.0013091000728309155,
+      0.001626499928534031,
+      0.0012478999560698867,
+      0.0012236000038683414,
+      0.0014551000203937292,
+      0.0016832000110298395,
+      0.00176470004953444,
+      0.0017460000235587358,
+      0.001547900028526783,
+      0.001520100049674511,
+      0.0015572999836876988,
+      0.0014910000609233975,
+      0.0013044000370427966,
+      0.0011498000239953399,
+      0.0011273999698460102,
+      0.001103100017644465,
+      0.001137099927291274,
+      0.0013710999628528953,
+      0.001299499999731779,
+      0.0011707000667229295,
+      0.0011061999248340726,
+      0.0011180998990312219,
+      0.0011110000777989626,
+      0.001099000102840364,
+      0.0016353001119568944,
+      0.0014024999691173434
+    ],
+    "cumple_todas_menores_al_umbral": true
+  },
+  "recuperacion": {
+    "metodo": "sqlite3.Connection.backup y copia a archivo de restauración independiente",
+    "origen": {
+      "tickets": 1000,
+      "events": 1000
+    },
+    "restaurado": {
+      "tickets": 1000,
+      "events": 1000
+    },
+    "integrity_check": "ok",
+    "primera_pagina_identica": true,
+    "historial_ticket_muestra_recuperado": true,
+    "segundos_copiar_reabrir_y_verificar": 0.15537940000649542,
+    "resultado": "aprobado"
+  },
+  "aislamiento": {
+    "base_original_del_proyecto_modificada": false,
+    "directorio_temporal_eliminado_al_terminar": true,
+    "contraseñas_y_clave_generadas_en_memoria": true
+  },
+  "limites": [
+    "Medición local secuencial con una sola sesión; no se ensaya concurrencia.",
+    "Incluye WSGI, consulta y serialización; excluye red, TLS y navegador.",
+    "Solo primera página sin filtros; no representa todos los tamaños o consultas.",
+    "Respaldo sobre datos estables sintéticos, sin escrituras concurrentes.",
+    "No se prueba copia de session.key, ACL ni recuperación del equipo original.",
+    "La duración medida no constituye un RTO garantizado para producción."
+  ]
+}

@@ -93,7 +93,7 @@ la cookie de sesión. No enviar contraseñas ni tokens por URLs.
 Filtros GET: `estado`, `prioridad`, `q` (subcadena de asunto) y `page`. Máximo 25 filas por
 página, páginas 1 a 1000000. La versión se obtiene del detalle y aumenta tras cada cambio.
 Códigos: 201 creado; 200 consulta/cambio; 400 validación/CSRF; 401 sesión ausente; 403 rol;
-404 inexistente/no visible; 409 estado o versión; 413 cuerpo > 16 KiB; 415 JSON incorrecto;
+404 inexistente/no visible; 409 estado o versión; 413 cuerpo > 16 KiB; 415 tipo de contenido no admitido;
 429 intentos de login; 503 base no disponible. Ver [diseño](docs/semana4/) para trazabilidad.
 
 ## 5 Pruebas
@@ -102,6 +102,8 @@ Códigos: 201 creado; 200 consulta/cambio; 400 validación/CSRF; 401 sesión aus
 .\.venv\Scripts\python.exe -m pytest --cov=mesa_ayuda --cov-report=term-missing -q
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m pip_audit -r requirements.txt
+.\.venv\Scripts\python.exe docs/semana4/verificar_matriz.py
+.\.venv\Scripts\python.exe scripts/verificar_operacion.py
 ```
 
 Resultado local documentado: **64 pruebas aprobadas, 82% de cobertura total**, sin avisos
@@ -113,6 +115,11 @@ Se prueban contratos, límites, roles, acceso a tickets ajenos, inyección SQL, 
 CSRF, bloqueo por intentos, versiones y flujo completo. Evidencias: [plan](docs/plan_pruebas.md),
 [pruebas](docs/evidencias/05_pruebas_finales.txt), [revisión](revision_seguridad.md) y
 [pipeline](https://github.com/C4DEN4/mesa-ayuda-seminario/actions).
+
+La [verificación operacional](docs/evidencias/11_operacion.json) cargó 1000 tickets
+y midió 30 consultas WSGI locales: mediana 1,31 ms y máximo 2,59 ms. También recuperó
+un respaldo SQLite y comprobó conteos, integridad e historial. Es una medición secuencial
+sin red ni usuarios concurrentes; no representa latencia de Internet ni un RTO de producción.
 
 ## 6 Estructura
 

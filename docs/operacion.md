@@ -27,6 +27,12 @@ Comprobar conteos de tickets y eventos y verificar un caso conocido. Arrancar el
 después de comprobar la copia. Registrar fecha, versión, quién operó y resultado. Objetivos propuestos:
 RPO de una jornada y RTO de una hora, sujetos a un ensayo real; no se presentan como tiempos medidos.
 
+El [ensayo automatizado aislado](evidencias/11_operacion.json) sí verificó la mecánica de una copia
+SQLite: 1000 tickets y 1000 eventos restaurados, integridad `ok`, primera página idéntica e historial de
+muestra recuperado. Copiar, reabrir y validar tardó 0,1553794 s en la máquina de prueba. No incluye
+recuperar el equipo, `session.key`, permisos o una base con escrituras concurrentes; no sustituye el
+ensayo de recuperación operativo. El script reproducible está en [verificar_operacion.py](../scripts/verificar_operacion.py).
+
 ## Incidentes operativos
 
 - 503 en `/health`: revisar disponibilidad y permisos de la base; no publicar trazas ni rutas en la interfaz.

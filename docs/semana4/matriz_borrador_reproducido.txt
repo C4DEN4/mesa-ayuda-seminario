@@ -3,5 +3,5 @@ Traceback (most recent call last):
     verify(borrador="--borrador" in sys.argv)
     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Users\DAVID CADENA\Desktop\seminario\mesa-ayuda\docs\semana4\verificar_matriz.py", line 25, in verify
-    raise ValueError(f"Cifras redactadas {expected} contradicen el c�lculo {totals}")
-ValueError: Cifras redactadas {'A': 85, 'B': 82, 'C': 50} contradicen el c�lculo {'A': 85, 'B': 82, 'C': 51}
+    raise ValueError(f"Cifras redactadas {expected} contradicen el cálculo {totals}")
+ValueError: Cifras redactadas {'A': 85, 'B': 82, 'C': 50} contradicen el cálculo {'A': 85, 'B': 82, 'C': 51}

@@ -24,6 +24,10 @@ jobs:
         run: python -m pytest --cov=mesa_ayuda --cov-report=term-missing --cov-report=xml -q
       - name: Auditar dependencias de ejecución
         run: python -m pip_audit -r requirements.txt
+      - name: Verificar matriz de arquitectura
+        run: python docs/semana4/verificar_matriz.py
+      - name: Ensayar listado y recuperación con datos temporales
+        run: python scripts/verificar_operacion.py
       - name: Conservar cobertura
         if: always()
         uses: actions/upload-artifact@v4

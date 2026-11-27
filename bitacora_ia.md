@@ -38,7 +38,7 @@ de una conversación anterior que no está disponible.
 
 - **Fecha:** 2026-11-26.
 - **Prompt o sugerencia:** Convertir la solicitud general de registro de incidentes en un
-  contrato con asunto3–120, descripción10–2000 y cuatro prioridades.
+  contrato con asunto 3–120, descripción 10–2000 y cuatro prioridades.
 - **Decisión:** Aceptada con cambios.
 - **Por qué:** esos límites permiten probar el prototipo, pero la propuesta no los fija.
   Se documentan como decisiones del prototipo por validar, sin atribuirlos al cliente.
@@ -53,7 +53,7 @@ de una conversación anterior que no está disponible.
   del banco de prompts S2 como funcionalidad del proyecto.
 - **Decisión:** Rechazada.
 - **Por qué:** es un ejercicio de tienda y no resuelve el registro de incidentes de la propuesta
-  Actividad2. Se seleccionó la historia HU-01 de la mesa de ayuda.
+  Actividad 2. Se seleccionó la historia HU-01 de la mesa de ayuda.
 - **Verificación:** contraste del banco de prompts con la propuesta; el código final no
   contiene operaciones de ventas ni cálculo de descuentos.
 - **Commit relacionado:** `ac5d55c`, elección del contrato HU-01.
@@ -64,7 +64,7 @@ de una conversación anterior que no está disponible.
 - **Prompt o sugerencia:** Extraer validación de texto a `_texto` y prioridades a una constante.
 - **Decisión:** Aceptada.
 - **Por qué:** elimina repetición manteniendo el contrato observable.
-- **Verificación:** las mismas14 pruebas permanecen idénticas y pasan en
+- **Verificación:** las mismas 14 pruebas permanecen idénticas y pasan en
   [03_refactor.txt](docs/evidencias/03_refactor.txt); comprobar `git diff f34c0ea 1f71b6c -- tests`.
 - **Commit relacionado:** `1f71b6c`.
 
@@ -79,7 +79,7 @@ de una conversación anterior que no está disponible.
   Ejecuta y reporta bugs reales y sus tests, sin modificar implementación».
 - **Decisión:** Aceptada.
 - **Por qué:** separar propuesta de corrección y verificación evita aceptar hallazgos sin prueba.
-- **Verificación:** suite inicial60 aprobadas/4 fallidas. Tabla con líneas del código revisado,
+- **Verificación:** suite inicial 60 aprobadas / 4 fallidas. Tabla con líneas del código revisado,
   sospechas descartadas y evidencia en [revisión IA](docs/revision_ia.md).
 - **Commit relacionado:** `a351f9c`; log [04_revision_inicial.txt](docs/evidencias/04_revision_inicial.txt).
 
@@ -92,7 +92,7 @@ de una conversación anterior que no está disponible.
 - **Decisión:** Aceptada con cambios.
 - **Por qué:** se reprodujo cada fallo y se limitó la corrección a su causa. El host inválido
   necesita una respuesta de texto independiente de `url_for`, no solo otra plantilla.
-- **Verificación:** cada una de las cuatro regresiones pasó por separado; suite completa64/64.
+- **Verificación:** cada una de las cuatro regresiones pasó por separado; suite completa 64/64.
 - **Commit relacionado:** `1a66122`, `a5221cd`, `1cdf39d`, `c67e238`.
 
 ### Entrada 8 Trabajo del agente en rama delimitada
@@ -123,21 +123,21 @@ de una conversación anterior que no está disponible.
   inicialización y pruebas en una copia limpia.
 - **Decisión:** Aceptada.
 - **Por qué:** los comandos del README deben ser reproducibles fuera del entorno de construcción.
-- **Verificación:** evidencias06 a09 en `docs/evidencias/`; configuración CI en
+- **Verificación:** evidencias 06 a 09 en `docs/evidencias/`; configuración CI en
   `.github/workflows/ci.yml`. El resultado del pipeline se comprueba en GitHub.
-- **Commit relacionado:** commit con mensaje `ci: configurar verificaciones y documentar revision`.
+- **Commit relacionado:** `18789e9` (CI y revisión).
 
 ## Requisitos diseño y entrega final
 
 ### Entrada 11 Fuente documental y entrevista
 
 - **Fecha:** 2026-11-26.
-- **Prompt o sugerencia:** Continuar requisitos desde Actividad2 de S2, sin fabricar entrevista
+- **Prompt o sugerencia:** Continuar requisitos desde Actividad 2 de S2, sin fabricar entrevista
   ni consentimiento, y distinguir citas de la propuesta de supuestos nuevos.
 - **Decisión:** Aceptada con cambios.
 - **Por qué:** la propuesta define el problema, pero no sustituye la entrevista que pide S3.
 - **Verificación:** guion preparado, matriz con fuente y preguntas pendientes en `docs/semana3/`.
-- **Commit relacionado:** commit documental de requisitos y diseño.
+- **Commit relacionado:** `48b542c` (requisitos y diseño).
 
 ### Entrada 12 Cálculo de arquitectura
 
@@ -148,8 +148,8 @@ de una conversación anterior que no está disponible.
 - **Por qué:** el borrador de IA decía50 para C; el cálculo comprobó51. Se corrigió el total
   conservando pesos y puntajes, sin acomodarlos al ganador.
 - **Verificación:** [script](docs/semana4/verificar_matriz.py) y
-  [resultado](docs/semana4/verificacion_matriz.json); totales85,82,51.
-- **Commit relacionado:** commit documental de requisitos y diseño.
+  [resultado](docs/semana4/verificacion_matriz.json); totales 85, 82, 51.
+- **Commit relacionado:** `48b542c` (requisitos y diseño).
 
 ### Entrada 13 Entrega y sustentación
 
@@ -158,7 +158,7 @@ de una conversación anterior que no está disponible.
   lo ejecutado de las validaciones humanas pendientes.
 - **Decisión:** Aceptada.
 - **Por qué:** una presentación no demuestra una entrevista ni una sustentación realizada.
-- **Verificación:** PDFs y fuentes en `docs/semana7/`, control de entrega y guion de10minutos.
+- **Verificación:** PDFs y fuentes en `docs/semana7/`, control de entrega y guion de 10 minutos.
 - **Commit relacionado:** commit documental de informe final y sustentación.
 
 ## Resumen
@@ -173,7 +173,7 @@ de una conversación anterior que no está disponible.
 
 Las primeras pruebas fallaron porque aún no existía el módulo, evidencia del orden de construcción.
 Después, las pruebas de abuso encontraron cuatro errores reales del código generado: página enorme,
-CSRF Unicode, técnico ausente y Host rechazado. Producían500 en vez de un error controlado.
+CSRF Unicode, técnico ausente y Host rechazado. Producían 500 en vez de un error controlado.
 No se cambiaron las expectativas para hacerlas pasar: se corrigió la implementación y se conservó
 el fallo inicial. El cálculo automático detectó también el total incorrecto de la matriz de diseño.
 

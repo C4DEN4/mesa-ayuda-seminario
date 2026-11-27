@@ -1,0 +1,25 @@
+{
+  "Cadena_David_S7_Informe_Final.pdf": {
+    "paginas": 8,
+    "enlaces": 42,
+    "sha256": "cdeabd7d6d332c9429a9bad5ac9921a704547e7242a18142b70249aac824ee77",
+    "bytes": 106933
+  },
+  "Cadena_David_S7_Sustentacion.pdf": {
+    "paginas": 8,
+    "enlaces": 1,
+    "sha256": "47681089f3f874a1d73d1df5ed4dd504766c533d5b74f98182d32d14b327eed4",
+    "bytes": 201440
+  },
+  "inspeccion_visual": "Todas las páginas de ambos PDF revisadas; páginas modificadas re-renderizadas y revisadas tras operación11. Sin recortes, superposiciones ni glifos faltantes. Poppler 100 dpi.",
+  "pipeline_citado": {
+    "url": "https://github.com/C4DEN4/mesa-ayuda-seminario/actions/runs/45937464740",
+    "commit": "18789e98bd0573df29ba5513182c418b92b8201b",
+    "resultado_confirmado": "success",
+    "python": [
+      "3.11",
+      "3.13"
+    ]
+  },
+  "medicion_operativa": "docs/evidencias/11_operacion.json: 1000 tickets; 30 consultas WSGI locales sin red ni concurrencia; respaldo y restauración SQLite aislada aprobados."
+}
