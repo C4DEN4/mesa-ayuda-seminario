@@ -1,18 +1,25 @@
 """Contratos y reglas independientes de la web y de la persistencia."""
 
+PRIORIDADES = ("baja", "media", "alta", "critica")
+TRANSICIONES = {"abierto": "en_progreso", "en_progreso": "resuelto", "resuelto": "cerrado"}
+
+
+def _texto(valor: str, campo: str, minimo: int, maximo: int) -> str:
+    """Recorta texto y comprueba límites inclusivos; lanza ValueError si falla."""
+    if not isinstance(valor, str):
+        raise ValueError(f"{campo} debe ser texto")
+    valor = valor.strip()
+    if not minimo <= len(valor) <= maximo:
+        raise ValueError(f"{campo} debe tener entre {minimo} y {maximo} caracteres")
+    return valor
+
 
 def validar_incidente(
     asunto: str, descripcion: str, prioridad: str = "media"
 ) -> dict[str, str]:
     """Normaliza un incidente y devuelve sus campos; lanza ValueError si no cumple HU-01."""
-    if not isinstance(asunto, str) or not isinstance(descripcion, str):
-        raise ValueError("Asunto y descripción deben ser texto")
-    asunto = asunto.strip()
-    descripcion = descripcion.strip()
-    if not 3 <= len(asunto) <= 120:
-        raise ValueError("El asunto debe tener entre 3 y 120 caracteres")
-    if not 10 <= len(descripcion) <= 2000:
-        raise ValueError("La descripción debe tener entre 10 y 2000 caracteres")
-    if not isinstance(prioridad, str) or prioridad not in ("baja", "media", "alta", "critica"):
+    asunto = _texto(asunto, "El asunto", 3, 120)
+    descripcion = _texto(descripcion, "La descripción", 10, 2000)
+    if not isinstance(prioridad, str) or prioridad not in PRIORIDADES:
         raise ValueError("Prioridad inválida")
     return {"asunto": asunto, "descripcion": descripcion, "prioridad": prioridad}
