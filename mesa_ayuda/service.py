@@ -34,7 +34,7 @@ def list_tickets(actor, estado="", prioridad="", q="", page=1):
         raise ValueError("Estado inválido")
     if prioridad and prioridad not in PRIORIDADES:
         raise ValueError("Prioridad inválida")
-    if not isinstance(q, str) or len(q) > 120 or type(page) is not int or page < 1:
+    if not isinstance(q, str) or len(q) > 120 or type(page) is not int or not 1 <= page <= 1000000:
         raise ValueError("Búsqueda o página inválida")
     rows = get_db().execute(
         """SELECT * FROM tickets
