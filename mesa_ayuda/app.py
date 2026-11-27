@@ -190,7 +190,7 @@ def create_app(config=None) -> Flask:
     def update_web(ticket_id):
         action, value = request.form.get("accion"), request.form.get("valor")
         if action == "asignacion":
-            value = int(value)
+            value = int(value or "")
         service.update_ticket(g.user, ticket_id, action, value, int(request.form.get("version", 0)))
         return redirect(url_for("detail", ticket_id=ticket_id))
 
