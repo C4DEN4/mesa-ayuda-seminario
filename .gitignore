@@ -11,3 +11,4 @@ instance/
 tmp/
 build/
 *.egg-info/
+coverage.xml

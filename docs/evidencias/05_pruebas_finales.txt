@@ -1,0 +1,16 @@
+................................................................         [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.2-final-0 _______________
+
+Name                     Stmts   Miss  Cover   Missing
+------------------------------------------------------
+mesa_ayuda\__init__.py       0      0   100%
+mesa_ayuda\__main__.py      45     45     0%   3-82
+mesa_ayuda\app.py          177     17    90%   47-56, 103, 120-124, 136, 215-216
+mesa_ayuda\db.py            29      0   100%
+mesa_ayuda\domain.py        15      0   100%
+mesa_ayuda\service.py       87      2    98%   97, 125
+------------------------------------------------------
+TOTAL                      353     64    82%
+Coverage XML written to file coverage.xml
+64 passed in 25.63s
