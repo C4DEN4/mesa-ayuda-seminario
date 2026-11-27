@@ -36,14 +36,28 @@ def list_tickets(actor, estado="", prioridad="", q="", page=1):
         raise ValueError("Prioridad inválida")
     if not isinstance(q, str) or len(q) > 120 or type(page) is not int or not 1 <= page <= 1000000:
         raise ValueError("Búsqueda o página inválida")
-    rows = get_db().execute(
-        """SELECT * FROM tickets
+    rows = (
+        get_db()
+        .execute(
+            """SELECT * FROM tickets
         WHERE (? != 'solicitante' OR solicitante_id=?)
         AND (?='' OR estado=?) AND (?='' OR prioridad=?)
         AND (?='' OR instr(lower(asunto),lower(?))>0)
         ORDER BY id DESC LIMIT 25 OFFSET ?""",
-        (actor["role"], actor["id"], estado, estado, prioridad, prioridad, q, q, (page - 1) * 25),
-    ).fetchall()
+            (
+                actor["role"],
+                actor["id"],
+                estado,
+                estado,
+                prioridad,
+                prioridad,
+                q,
+                q,
+                (page - 1) * 25,
+            ),
+        )
+        .fetchall()
+    )
     return [dict(row) for row in rows]
 
 
@@ -139,7 +153,13 @@ def update_ticket(actor, ticket_id: int, action: str, value, version) -> dict:
 def history(actor, ticket_id: int) -> list:
     """Devuelve eventos ordenados solo después de autorizar el acceso al ticket."""
     get_ticket(actor, ticket_id)
-    return [dict(row) for row in get_db().execute(
-        "SELECT e.*,u.username FROM events e JOIN users u ON e.actor_id=u.id "
-        "WHERE ticket_id=? ORDER BY e.id", (ticket_id,)
-    ).fetchall()]
+    return [
+        dict(row)
+        for row in get_db()
+        .execute(
+            "SELECT e.*,u.username FROM events e JOIN users u ON e.actor_id=u.id "
+            "WHERE ticket_id=? ORDER BY e.id",
+            (ticket_id,),
+        )
+        .fetchall()
+    ]

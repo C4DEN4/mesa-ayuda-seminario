@@ -27,8 +27,9 @@ def main():
     try:
         with app.app_context():
             if args.command == "create-user":
-                create_user(args.username, getpass.getpass("Contraseña (12 a 128 caracteres): "),
-                            args.role)
+                create_user(
+                    args.username, getpass.getpass("Contraseña (12 a 128 caracteres): "), args.role
+                )
                 print("Cuenta creada")
             elif args.command == "demo":
                 seed_demo(getpass.getpass("Contraseña local para las tres cuentas demo: "))
@@ -44,21 +45,34 @@ def seed_demo(password: str):
     db = get_db()
     if db.execute("SELECT count(*) FROM users").fetchone()[0]:
         raise ValueError("La demo requiere una base sin usuarios; no se modificaron datos")
-    ids = {role: create_user(f"demo.{role}", password, role) for role in (
-        "solicitante", "tecnico", "coordinador"
-    )}
+    ids = {
+        role: create_user(f"demo.{role}", password, role)
+        for role in ("solicitante", "tecnico", "coordinador")
+    }
     requester = {"id": ids["solicitante"], "role": "solicitante"}
     coordinator = {"id": ids["coordinador"], "role": "coordinador"}
     examples = [
         ("Sin acceso a la VPN", "El equipo de pruebas no logra conectarse a la VPN.", "alta"),
-        ("Impresora sin conexión", "La impresora de demostración muestra estado desconectado.", "media"),
-        ("Error al iniciar sesión", "La cuenta sintética muestra un mensaje de acceso denegado.", "critica"),
-        ("Actualización de software", "Se solicita revisar la versión del editor en el equipo demo.", "baja"),
+        (
+            "Impresora sin conexión",
+            "La impresora de demostración muestra estado desconectado.",
+            "media",
+        ),
+        (
+            "Error al iniciar sesión",
+            "La cuenta sintética muestra un mensaje de acceso denegado.",
+            "critica",
+        ),
+        (
+            "Actualización de software",
+            "Se solicita revisar la versión del editor en el equipo demo.",
+            "baja",
+        ),
     ]
     for title, description, priority in examples:
-        ticket = create_ticket(requester, {
-            "asunto": title, "descripcion": description, "prioridad": priority
-        })
+        ticket = create_ticket(
+            requester, {"asunto": title, "descripcion": description, "prioridad": priority}
+        )
         if priority == "alta":
             ticket = update_ticket(coordinator, ticket["id"], "asignacion", ids["tecnico"], 1)
             update_ticket(coordinator, ticket["id"], "estado", "en_progreso", ticket["version"])

@@ -9,7 +9,15 @@ from functools import wraps
 from pathlib import Path
 
 from flask import (
-    Flask, abort, g, jsonify, redirect, render_template, request, session, url_for,
+    Flask,
+    abort,
+    g,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
 )
 from werkzeug.exceptions import HTTPException, SecurityError
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -60,20 +68,25 @@ def create_app(config=None) -> Flask:
                     abort(401, description="Inicie sesión")
                 return redirect(url_for("login"))
             return view(*args, **kwargs)
+
         return wrapped
 
     @app.before_request
     def load_user():
         g.user = None
         if session.get("user_id") is not None:
-            g.user = get_db().execute(
-                "SELECT id,username,role FROM users WHERE id=?", (session["user_id"],)
-            ).fetchone()
+            g.user = (
+                get_db()
+                .execute("SELECT id,username,role FROM users WHERE id=?", (session["user_id"],))
+                .fetchone()
+            )
         if "csrf" not in session:
             session["csrf"] = secrets.token_urlsafe(32)
         if request.method in ("POST", "PUT", "PATCH", "DELETE"):
             token = request.headers.get("X-CSRF-Token") or request.form.get("csrf", "")
-            if not secrets.compare_digest(str(token).encode("utf-8"), session["csrf"].encode("utf-8")):
+            if not secrets.compare_digest(
+                str(token).encode("utf-8"), session["csrf"].encode("utf-8")
+            ):
                 abort(400, description="Token CSRF inválido; recargue la página")
 
     @app.after_request
@@ -162,8 +175,10 @@ def create_app(config=None) -> Flask:
 
     def filters():
         return (
-            request.args.get("estado", ""), request.args.get("prioridad", ""),
-            request.args.get("q", ""), int(request.args.get("page", 1)),
+            request.args.get("estado", ""),
+            request.args.get("prioridad", ""),
+            request.args.get("q", ""),
+            int(request.args.get("page", 1)),
         )
 
     @app.route("/tickets/nuevo", methods=["GET", "POST"])
@@ -179,11 +194,15 @@ def create_app(config=None) -> Flask:
     @authenticated
     def detail(ticket_id):
         ticket = service.get_ticket(g.user, ticket_id)
-        technicians = get_db().execute(
-            "SELECT id,username FROM users WHERE role='tecnico' ORDER BY username"
-        ).fetchall()
+        technicians = (
+            get_db()
+            .execute("SELECT id,username FROM users WHERE role='tecnico' ORDER BY username")
+            .fetchall()
+        )
         return render_template(
-            "detail.html", ticket=ticket, events=service.history(g.user, ticket_id),
+            "detail.html",
+            ticket=ticket,
+            events=service.history(g.user, ticket_id),
             technicians=technicians,
         )
 
@@ -224,9 +243,9 @@ def create_app(config=None) -> Flask:
     @authenticated
     def api_update(ticket_id, action):
         data = json_object()
-        return jsonify(service.update_ticket(
-            g.user, ticket_id, action, data.get("valor"), data.get("version")
-        ))
+        return jsonify(
+            service.update_ticket(g.user, ticket_id, action, data.get("valor"), data.get("version"))
+        )
 
     def json_object():
         data = request.get_json()

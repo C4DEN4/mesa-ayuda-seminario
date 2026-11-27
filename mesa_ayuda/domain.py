@@ -14,9 +14,7 @@ def _texto(valor: str, campo: str, minimo: int, maximo: int) -> str:
     return valor
 
 
-def validar_incidente(
-    asunto: str, descripcion: str, prioridad: str = "media"
-) -> dict[str, str]:
+def validar_incidente(asunto: str, descripcion: str, prioridad: str = "media") -> dict[str, str]:
     """Normaliza un incidente y devuelve sus campos; lanza ValueError si no cumple HU-01."""
     asunto = _texto(asunto, "El asunto", 3, 120)
     descripcion = _texto(descripcion, "La descripción", 10, 2000)
