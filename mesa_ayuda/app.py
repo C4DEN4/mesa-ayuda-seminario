@@ -11,7 +11,7 @@ from pathlib import Path
 from flask import (
     Flask, abort, g, jsonify, redirect, render_template, request, session, url_for,
 )
-from werkzeug.exceptions import HTTPException
+from werkzeug.exceptions import HTTPException, SecurityError
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from . import service
@@ -96,6 +96,8 @@ def create_app(config=None) -> Flask:
 
     @app.errorhandler(Exception)
     def errors(error):
+        if isinstance(error, SecurityError):
+            return "Host no permitido", 400, {"Content-Type": "text/plain; charset=utf-8"}
         if isinstance(error, service.DomainError):
             status, message = error.status, str(error)
         elif isinstance(error, ValueError):
