@@ -1,0 +1,17 @@
+{
+  "totales": {
+    "A": 85,
+    "B": 82,
+    "C": 51
+  },
+  "crecimiento_peso_3": {
+    "A": 87,
+    "B": 87,
+    "C": 56
+  },
+  "crecimiento_peso_4": {
+    "A": 89,
+    "B": 92,
+    "C": 61
+  }
+}

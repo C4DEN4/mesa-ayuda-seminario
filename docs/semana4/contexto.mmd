@@ -1,0 +1,9 @@
+C4Context
+title Mesa de ayuda contexto
+Person(sol, "Solicitante", "Registra y consulta sus casos")
+Person(tec, "Técnico", "Atiende casos asignados")
+Person(coor, "Coordinador", "Prioriza asigna y cierra")
+System(mesa, "Mesa de ayuda", "Gestiona incidentes técnicos")
+Rel(sol, mesa, "Registra y consulta", "HTTP local HTML JSON")
+Rel(tec, mesa, "Inicia y resuelve", "HTTP local HTML JSON")
+Rel(coor, mesa, "Prioriza asigna y cierra", "HTTP local HTML JSON")

@@ -1,0 +1,9 @@
+C4Container
+title Mesa de ayuda contenedores
+Person(user, "Usuarios", "Solicitante técnico coordinador")
+System_Boundary(mesa, "Mesa de ayuda") {
+  Container(web, "Aplicación web", "Python Flask Jinja Waitress", "Vistas API reglas y autenticación")
+  ContainerDb(db, "Persistencia", "SQLite", "Usuarios tickets eventos e intentos de acceso")
+}
+Rel(user, web, "Consulta y actualiza incidentes", "HTTP local HTML JSON")
+Rel(web, db, "Lee y escribe en transacciones", "sqlite3 SQL parametrizado")
