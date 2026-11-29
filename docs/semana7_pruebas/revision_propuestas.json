@@ -1,0 +1,65 @@
+[
+  {
+    "id": "P-01",
+    "prueba": "test_validar_incidente_normaliza_y_aplica_prioridad_media",
+    "decision": "Descartada",
+    "razon": "Repite las particiones normales de los dos casos históricos de prioridad predeterminada y recorte. No aporta un borde ni una regla distinta.",
+    "sustitucion": "Se conservan los tests históricos; S7-R1-NORMALIZA añade Unicode, apóstrofo y preservación de espacios interiores."
+  },
+  {
+    "id": "P-02",
+    "prueba": "test_validar_incidente_acepta_limites_y_prioridades",
+    "decision": "Corregida",
+    "razon": "Mezcla los límites de dos campos y el catálogo; faltan los vecinos interiores y no hay comentario por fila.",
+    "sustitucion": "Separación en límites de asunto y descripción (6 cada uno) y catálogo completo (4); IDs y comentarios por fila."
+  },
+  {
+    "id": "P-03",
+    "prueba": "test_validar_incidente_rechaza_datos_invalidos",
+    "decision": "Corregida",
+    "razon": "Borrador parcial: faltan variantes de tipo y las ocho combinaciones de condiciones. La causa de cada fila no estaba comentada.",
+    "sustitucion": "Casos R1 de tipos, vacíos, prioridades inválidas y tabla de decisión VVV a III; error exacto ValueError."
+  },
+  {
+    "id": "P-04",
+    "prueba": "test_texto_normaliza_y_acepta_minimo_de_resolucion",
+    "decision": "Conservada",
+    "razon": "El mínimo inclusivo y el recorte salen de la regla de resolución; la igualdad verifica el texto esperado.",
+    "sustitucion": "S7-R2-RESOLUCION-0010 y S7-R2-NORMALIZA, con fixture local sintético."
+  },
+  {
+    "id": "P-05",
+    "prueba": "test_texto_acepta_maximo_de_resolucion",
+    "decision": "Conservada",
+    "razon": "Verifica la aceptación del máximo exacto de 2000 y el texto completo.",
+    "sustitucion": "S7-R2-RESOLUCION-2000; se añaden por separado sus vecinos 1999 y 2001."
+  },
+  {
+    "id": "P-06",
+    "prueba": "test_texto_rechaza_resoluciones_invalidas",
+    "decision": "Corregida",
+    "razon": "Faltan booleano y lista como tipos inválidos, comentarios e identificadores de partición.",
+    "sustitucion": "R2 resoluciones inválidas y límites por separado, con pytest.raises(ValueError) y comprobación del tipo exacto."
+  },
+  {
+    "id": "P-07",
+    "prueba": "test_require_role_permite_coordinador_para_cambiar_prioridad",
+    "decision": "Conservada",
+    "razon": "El rol autorizado procede de HU-03; el contrato del guardián retorna None si permite continuar.",
+    "sustitucion": "S7-R3-PRI-COORDINADOR junto con los dos roles denegados para que devolver siempre None no pase la suite."
+  },
+  {
+    "id": "P-08",
+    "prueba": "test_require_role_rechaza_otros_roles_para_cambiar_prioridad",
+    "decision": "Corregida",
+    "razon": "Mezcla roles existentes con valores que no son roles del sistema. Esas filas no acreditan usuarios autenticados reales de esos roles.",
+    "sustitucion": "Se prueban los tres roles del catálogo en prioridad, atención y lista vacía; tipo exacto DomainError y status=403."
+  },
+  {
+    "id": "P-09",
+    "prueba": "test_require_role_admite_un_rol_entre_varios_autorizados",
+    "decision": "Conservada",
+    "razon": "Cubre pertenencia a una lista con dos roles. Es un control de rol, no una comprobación de propiedad o asignación del ticket.",
+    "sustitucion": "S7-R3-ATE-TECNICO, S7-R3-ATE-COORDINADOR y S7-R3-ATE-SOLICITANTE."
+  }
+]

@@ -1,0 +1,88 @@
+"""Borrador inicial para revisión; no constituye evidencia de ejecución.
+
+Propuesta basada exclusivamente en las reglas suministradas. No se consultaron
+la implementación ni las pruebas existentes.
+"""
+
+import pytest
+
+from mesa_ayuda.domain import _texto, validar_incidente
+from mesa_ayuda.service import DomainError, require_role
+
+
+def test_validar_incidente_normaliza_y_aplica_prioridad_media():
+    resultado = validar_incidente("  Sin acceso  ", "  No puedo entrar al sistema.  ")
+    assert resultado == {
+        "asunto": "Sin acceso",
+        "descripcion": "No puedo entrar al sistema.",
+        "prioridad": "media",
+    }
+
+
+@pytest.mark.parametrize(
+    "asunto, descripcion, prioridad",
+    [
+        ("abc", "d" * 10, "baja"),
+        ("a" * 120, "d" * 2000, "media"),
+        ("abc", "d" * 10, "alta"),
+        ("abc", "d" * 10, "critica"),
+    ],
+)
+def test_validar_incidente_acepta_limites_y_prioridades(asunto, descripcion, prioridad):
+    assert validar_incidente(asunto, descripcion, prioridad) == {
+        "asunto": asunto,
+        "descripcion": descripcion,
+        "prioridad": prioridad,
+    }
+
+
+@pytest.mark.parametrize(
+    "asunto, descripcion, prioridad",
+    [
+        ("ab", "d" * 10, "media"),
+        ("a" * 121, "d" * 10, "media"),
+        ("abc", "d" * 9, "media"),
+        ("abc", "d" * 2001, "media"),
+        ("   ", "d" * 10, "media"),
+        (None, "d" * 10, "media"),
+        ("abc", 123, "media"),
+        ("abc", "d" * 10, "urgente"),
+        ("abc", "d" * 10, None),
+    ],
+)
+def test_validar_incidente_rechaza_datos_invalidos(asunto, descripcion, prioridad):
+    with pytest.raises(ValueError):
+        validar_incidente(asunto, descripcion, prioridad)
+
+
+def test_texto_normaliza_y_acepta_minimo_de_resolucion():
+    assert _texto("  resolucion  ", "resolucion", 10, 2000) == "resolucion"
+
+
+def test_texto_acepta_maximo_de_resolucion():
+    assert _texto("x" * 2000, "resolucion", 10, 2000) == "x" * 2000
+
+
+@pytest.mark.parametrize("valor", [None, 123, "", "   ", "x" * 9, "x" * 2001])
+def test_texto_rechaza_resoluciones_invalidas(valor):
+    with pytest.raises(ValueError):
+        _texto(valor, "resolucion", 10, 2000)
+
+
+def test_require_role_permite_coordinador_para_cambiar_prioridad():
+    actor = {"id": 101, "role": "coordinador"}
+    assert require_role(actor, "coordinador") is None
+
+
+@pytest.mark.parametrize("rol", ["tecnico", "solicitante", "administrador", "", None])
+def test_require_role_rechaza_otros_roles_para_cambiar_prioridad(rol):
+    actor = {"id": 102, "role": rol}
+    with pytest.raises(DomainError) as error:
+        require_role(actor, "coordinador")
+    assert error.value.status == 403
+
+
+def test_require_role_admite_un_rol_entre_varios_autorizados():
+    # Contrato genérico de require_role; no representa cambiar prioridad.
+    actor = {"id": 103, "role": "tecnico"}
+    assert require_role(actor, "coordinador", "tecnico") is None

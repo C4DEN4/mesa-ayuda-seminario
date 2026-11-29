@@ -1,0 +1,39 @@
+M-01: Excluir indebidamente el límite mínimo
+Archivo: mesa_ayuda/domain.py:12
+Original: if not minimo <= len(valor) <= maximo:
+Mutación: if not minimo < len(valor) <= maximo:
+Comando: python -m pytest tests/semana7 -q --tb=short --junitxml=...
+..F.....F.......................................F....................    [100%]
+================================== FAILURES ===================================
+__________________ test_r1_limites_asunto[S7-R1-ASUNTO-003] ___________________
+tests\semana7\test_reglas.py:39: in test_r1_limites_asunto
+    resultado = validar_incidente(f" {asunto} ", descripcion, "alta")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mesa_ayuda\domain.py:19: in validar_incidente
+    asunto = _texto(asunto, "El asunto", 3, 120)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mesa_ayuda\domain.py:13: in _texto
+    raise ValueError(f"{campo} debe tener entre {minimo} y {maximo} caracteres")
+E   ValueError: El asunto debe tener entre 3 y 120 caracteres
+_____________ test_r1_limites_descripcion[S7-R1-DESCRIPCION-0010] _____________
+tests\semana7\test_reglas.py:63: in test_r1_limites_descripcion
+    resultado = validar_incidente(asunto, f"\t{descripcion}\n", "baja")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mesa_ayuda\domain.py:20: in validar_incidente
+    descripcion = _texto(descripcion, "La descripci�n", 10, 2000)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mesa_ayuda\domain.py:13: in _texto
+    raise ValueError(f"{campo} debe tener entre {minimo} y {maximo} caracteres")
+E   ValueError: La descripci�n debe tener entre 10 y 2000 caracteres
+______________ test_r2_limites_resolucion[S7-R2-RESOLUCION-0010] ______________
+tests\semana7\test_reglas.py:203: in test_r2_limites_resolucion
+    resultado = _texto(f"\t{resolucion}\n", "La resoluci�n", 10, 2000)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mesa_ayuda\domain.py:13: in _texto
+    raise ValueError(f"{campo} debe tener entre {minimo} y {maximo} caracteres")
+E   ValueError: La resoluci�n debe tener entre 10 y 2000 caracteres
+=========================== short test summary info ===========================
+FAILED tests/semana7/test_reglas.py::test_r1_limites_asunto[S7-R1-ASUNTO-003]
+FAILED tests/semana7/test_reglas.py::test_r1_limites_descripcion[S7-R1-DESCRIPCION-0010]
+FAILED tests/semana7/test_reglas.py::test_r2_limites_resolucion[S7-R2-RESOLUCION-0010]
+3 failed, 66 passed in 0.44s

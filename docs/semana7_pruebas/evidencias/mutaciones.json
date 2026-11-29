@@ -1,0 +1,75 @@
+{
+  "ejecutado_utc": "2026-11-28T21:47:54.275089+00:00",
+  "alcance": "Tres errores deliberados y aislados, uno a la vez; no son fallos de producción",
+  "entorno": "Snapshot Git temporal con código y tests; sin instance ni credenciales locales",
+  "mutaciones": [
+    {
+      "id": "M-01",
+      "descripcion": "Excluir indebidamente el límite mínimo",
+      "archivo": "mesa_ayuda/domain.py",
+      "linea": 12,
+      "original": "if not minimo <= len(valor) <= maximo:",
+      "mutacion": "if not minimo < len(valor) <= maximo:",
+      "pruebas_fallidas": [
+        "test_r1_limites_asunto[S7-R1-ASUNTO-003]",
+        "test_r1_limites_descripcion[S7-R1-DESCRIPCION-0010]",
+        "test_r2_limites_resolucion[S7-R2-RESOLUCION-0010]"
+      ],
+      "cantidad_fallidas": 3,
+      "pytest_exit_code": 1,
+      "restauracion": "git restore --source=HEAD -- mesa_ayuda/domain.py",
+      "sha256_antes": "2a2b7135d258fac7de910c167f1f44287b49459b32df55a15b74dbdba29dd3e7",
+      "sha256_despues": "2a2b7135d258fac7de910c167f1f44287b49459b32df55a15b74dbdba29dd3e7",
+      "restaurado": true
+    },
+    {
+      "id": "M-02",
+      "descripcion": "Aceptar prioridades de texto fuera del catálogo",
+      "archivo": "mesa_ayuda/domain.py",
+      "linea": 21,
+      "original": "if not isinstance(prioridad, str) or prioridad not in PRIORIDADES:",
+      "mutacion": "if not isinstance(prioridad, str):",
+      "pruebas_fallidas": [
+        "test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-AJENA]",
+        "test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-MAYUSCULA]",
+        "test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-TILDE]",
+        "test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-ESPACIOS]",
+        "test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-VACIA]",
+        "test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-BLANCOS]",
+        "test_r1_tabla_decision[S7-R1-DECISION-VVI]"
+      ],
+      "cantidad_fallidas": 7,
+      "pytest_exit_code": 1,
+      "restauracion": "git restore --source=HEAD -- mesa_ayuda/domain.py",
+      "sha256_antes": "2a2b7135d258fac7de910c167f1f44287b49459b32df55a15b74dbdba29dd3e7",
+      "sha256_despues": "2a2b7135d258fac7de910c167f1f44287b49459b32df55a15b74dbdba29dd3e7",
+      "restaurado": true
+    },
+    {
+      "id": "M-03",
+      "descripcion": "Omitir la comprobación de permisos y permitir cualquier rol",
+      "archivo": "mesa_ayuda/service.py",
+      "linea": 17,
+      "original": "if actor[\"role\"] not in roles:",
+      "mutacion": "if False:",
+      "pruebas_fallidas": [
+        "test_r3_roles_para_cambiar_prioridad[S7-R3-PRI-SOLICITANTE]",
+        "test_r3_roles_para_cambiar_prioridad[S7-R3-PRI-TECNICO]",
+        "test_r3_roles_para_atender[S7-R3-ATE-SOLICITANTE]",
+        "test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-SOLICITANTE]",
+        "test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-TECNICO]",
+        "test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-COORDINADOR]"
+      ],
+      "cantidad_fallidas": 6,
+      "pytest_exit_code": 1,
+      "restauracion": "git restore --source=HEAD -- mesa_ayuda/service.py",
+      "sha256_antes": "070dd92b79e828cba1004f582f2acef8be5a7a7fccedde0ba10e147baa833326",
+      "sha256_despues": "070dd92b79e828cba1004f582f2acef8be5a7a7fccedde0ba10e147baa833326",
+      "restaurado": true
+    }
+  ],
+  "mutaciones_detectadas": 3,
+  "suite_restaurada_exit_code": 0,
+  "snapshot_limpio": true,
+  "produccion_sin_cambios": true
+}

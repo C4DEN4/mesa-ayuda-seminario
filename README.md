@@ -116,6 +116,26 @@ CSRF, bloqueo por intentos, versiones y flujo completo. Evidencias: [plan](docs/
 [pruebas](docs/evidencias/05_pruebas_finales.txt), [revisión](revision_seguridad.md) y
 [pipeline](https://github.com/C4DEN4/mesa-ayuda-seminario/actions).
 
+### Actividad de pruebas de semana 7
+
+La suite actual tiene **133 casos aprobados**: 64 históricos y 69 unitarios nuevos sobre
+tres funciones, con particiones, valores límite y tablas de decisión. La cobertura local
+sigue en 82 %. Los tres errores deliberados del ensayo de mutación fueron detectados y
+restaurados en una copia temporal; el código de la aplicación original no se modificó.
+
+- [Registro completo de pruebas](registro_pruebas.md), en la raíz del repositorio.
+- [Suite nueva](tests/semana7/), con fixture sintético y esperados independientes de producción.
+- [Índice de la actividad y evidencias](docs/semana7_pruebas/README.md).
+- [Registro en PDF](docs/semana7_pruebas/Registro_Pruebas_S7_David_Cadena.pdf).
+
+```powershell
+python -m pytest tests/semana7 -v
+python scripts/verificar_mutaciones_s7.py
+```
+
+La entrevista y la validación humana de roles/límites siguen pendientes; el registro indica
+cuáles son reglas provisionales del prototipo.
+
 La [verificación operacional](docs/evidencias/11_operacion.json) cargó 1000 tickets
 y midió 30 consultas WSGI locales: mediana 1,31 ms y máximo 2,59 ms. También recuperó
 un respaldo SQLite y comprobó conteos, integridad e historial. Es una medición secuencial

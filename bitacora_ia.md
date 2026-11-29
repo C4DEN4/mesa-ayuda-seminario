@@ -176,7 +176,7 @@ de una conversación anterior que no está disponible.
   actualizados. El original 1.2 se conservó intacto.
 - **Commit relacionado:** `docs: unificar aclaracion del caso simulado en semana 3`.
 
-## Resumen
+## Resumen de las entradas 1 a 14
 
 | Decisión | Cantidad |
 |---|---:|
@@ -188,7 +188,8 @@ de una conversación anterior que no está disponible.
 
 Las primeras pruebas fallaron porque aún no existía el módulo, evidencia del orden de construcción.
 Después, las pruebas de abuso encontraron cuatro errores reales del código generado: página enorme,
-CSRF Unicode, técnico ausente y Host rechazado. Producían 500 en vez de un error controlado.
+CSRF Unicode, técnico ausente y Host rechazado. Los tres primeros producían 500;
+el rechazo de Host hacía fallar el manejo de la página de error.
 No se cambiaron las expectativas para hacerlas pasar: se corrigió la implementación y se conservó
 el fallo inicial. El cálculo automático detectó también el total incorrecto de la matriz de diseño.
 
@@ -201,3 +202,72 @@ El refactor conservó los contratos y las mismas pruebas de la primera funcional
 Verificar la matriz con un script evitó que un número incorrecto quedara en el diseño.  
 El siguiente paso humano es contrastar los supuestos con una entrevista autorizada.  
 La revisión del estudiante y su capacidad de explicar el código completan la evidencia académica.
+
+## Semana 7 Suite formal de pruebas y registro
+
+Actividad recibida: `Tarea_Semana_7.pdf`, distinta del informe integrador que antes se agrupó
+en la carpeta semana 7. Fecha de ejecución: 2026-11-28 según los logs UTC; fecha de preparación
+del entregable: 2026-11-29. Se conservan las fechas reales de los registros.
+El trabajo siguiente fue realizado por agentes Codex, no se atribuye a una revisión manual del
+estudiante ni a una validación de cliente. La evidencia está en `docs/semana7_pruebas/`.
+
+### Entrada 15 Diseño de casos con técnicas formales
+
+- **Prompt usado, resumen:** seleccionar tres funciones puras existentes; diseñar particiones
+  válidas e inválidas, valores vecinos de cada límite y ocho combinaciones de validez de asunto,
+  descripción y prioridad. Usar como oráculo las reglas entregadas de HU-01, HU-03, HU-05 y el
+  contrato documentado; no consultar la implementación para decidir los esperados.
+- **Resultado:** 69 casos: 47 para validar_incidente, 13 para _texto aplicado a resolución y 9
+  para require_role. Incluyen 18 casos de valores límite y las ocho decisiones R1.
+- **Decisión:** Aceptada con cambios.
+- **Por qué:** las reglas son contratos provisionales del prototipo. Se identifican los límites
+  numéricos que no aplican a roles y se mantiene P-01/P-02/P-03 pendiente; no se inventa acuerdo
+  del cliente. _texto valida resolución, no estados; require_role no comprueba asignación.
+- **Verificación:** catálogo de 69 IDs cotejado con funciones y colección pytest, tabla de casos
+  en `registro_pruebas.md` y catálogo completo en `docs/semana7_pruebas/casos.json`.
+
+### Entrada 16 Generación y revisión de pruebas de IA
+
+- **Prompt usado, resumen:** a un agente se pidieron nueve pruebas iniciales, tres por función,
+  con reglas explícitas e imports, sin leer producción ni tests existentes. En un encargo
+  separado se exigió parametrize con comentario por fila, IDs estables, esperados fijos y
+  pytest.raises del tipo exacto para implementar la suite formal.
+- **Resultado:** borrador guardado sin alterar y revisión de sus nueve propuestas: cuatro
+  conservadas, cuatro corregidas por cobertura/trazabilidad y una descartada por redundancia.
+  No se encontró ni se fabricó un esperado falso para presentar una corrección inexistente.
+- **Decisión:** Aceptada con cambios.
+- **Por qué:** se separaron límites y catálogo, se completaron vecinos y tipos inválidos, y se
+  evitó atribuir a los roles inventados usuarios reales del sistema. Las pruebas históricas
+  permanecieron intactas. Los esperados no se ajustaron para coincidir con el código.
+- **Verificación:** 133 casos aprobados en 34,81 s, cobertura 82 %, Ruff sin avisos. Ver
+  `docs/semana7_pruebas/evidencias/04_suite_completa.txt`, `05_linter.txt`,
+  `revision_propuestas.json` y `revision_casos.csv`. Son verificaciones automatizadas;
+  no se presentan como aprobación académica del estudiante.
+
+### Entrada 17 Datos sintéticos reutilizables
+
+- **Prompt usado, resumen:** generar un fixture compartido con contexto local, tildes, ñ,
+  apóstrofo y casos difíciles, sin personas reales; usar alias e identificadores inventados
+  y longitudes deterministas. No añadir teléfonos o correos a funciones que no los reciben.
+- **Resultado:** fixture `datos_sinteticos` en `tests/semana7/conftest.py`, utilizado en
+  normalización, bordes y permisos. El texto T(n) es independiente de la implementación.
+- **Decisión:** Aceptada.
+- **Por qué:** permite reproducir los mismos casos sin usar la base local, las credenciales
+  de demostración ni datos de terceros. No hay reglas decimales; pytest.approx no aplica.
+- **Verificación:** las 69 pruebas unitarias nuevas pasan sin aplicación ni base de datos;
+  catálogo y fixture conservan Unicode y los casos vacíos/no textuales previstos.
+
+### Entrada 18 Mutaciones controladas y restauración
+
+- **Prompt usado, resumen:** introducir un error por vez en una copia Git temporal, ejecutar
+  las pruebas y restaurar cada archivo con git restore, conservando logs y hashes.
+- **Resultado:** excluir el mínimo válido produjo 3 fallos; omitir el catálogo de prioridades,
+  7 fallos; omitir los permisos de rol, 6 fallos. Los tres errores fueron detectados.
+- **Decisión:** Aceptada.
+- **Por qué:** comprueba que la suite rechaza tres implementaciones incorrectas concretas.
+  Se usa un snapshot aislado para no restaurar ni modificar los cambios locales del usuario.
+- **Verificación:** `scripts/verificar_mutaciones_s7.py`, logs y XML M-01/M-02/M-03,
+  `mutaciones.json`; SHA-256 igual antes/después, snapshot limpio, 69 aprobadas al restaurar
+  y producción original sin cambios. No se afirma una puntuación de mutación exhaustiva.
+
+Resumen global de 18 entradas: 9 aceptadas, 7 aceptadas con cambios y 2 rechazadas.

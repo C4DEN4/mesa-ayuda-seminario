@@ -1,0 +1,45 @@
+M-03: Omitir la comprobación de permisos y permitir cualquier rol
+Archivo: mesa_ayuda/service.py:17
+Original: if actor["role"] not in roles:
+Mutación: if False:
+Comando: python -m pytest tests/semana7 -q --tb=short --junitxml=...
+............................................................FF.F..FFF    [100%]
+================================== FAILURES ===================================
+_________ test_r3_roles_para_cambiar_prioridad[S7-R3-PRI-SOLICITANTE] _________
+tests\semana7\test_reglas.py:250: in test_r3_roles_para_cambiar_prioridad
+    with pytest.raises(DomainError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DomainError
+___________ test_r3_roles_para_cambiar_prioridad[S7-R3-PRI-TECNICO] ___________
+tests\semana7\test_reglas.py:250: in test_r3_roles_para_cambiar_prioridad
+    with pytest.raises(DomainError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DomainError
+______________ test_r3_roles_para_atender[S7-R3-ATE-SOLICITANTE] ______________
+tests\semana7\test_reglas.py:269: in test_r3_roles_para_atender
+    with pytest.raises(DomainError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DomainError
+_________ test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-SOLICITANTE] __________
+tests\semana7\test_reglas.py:284: in test_r3_sin_roles_autorizados
+    with pytest.raises(DomainError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DomainError
+___________ test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-TECNICO] ____________
+tests\semana7\test_reglas.py:284: in test_r3_sin_roles_autorizados
+    with pytest.raises(DomainError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DomainError
+_________ test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-COORDINADOR] __________
+tests\semana7\test_reglas.py:284: in test_r3_sin_roles_autorizados
+    with pytest.raises(DomainError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DomainError
+=========================== short test summary info ===========================
+FAILED tests/semana7/test_reglas.py::test_r3_roles_para_cambiar_prioridad[S7-R3-PRI-SOLICITANTE]
+FAILED tests/semana7/test_reglas.py::test_r3_roles_para_cambiar_prioridad[S7-R3-PRI-TECNICO]
+FAILED tests/semana7/test_reglas.py::test_r3_roles_para_atender[S7-R3-ATE-SOLICITANTE]
+FAILED tests/semana7/test_reglas.py::test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-SOLICITANTE]
+FAILED tests/semana7/test_reglas.py::test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-TECNICO]
+FAILED tests/semana7/test_reglas.py::test_r3_sin_roles_autorizados[S7-R3-SIN-ROLES-COORDINADOR]
+6 failed, 63 passed in 0.34s

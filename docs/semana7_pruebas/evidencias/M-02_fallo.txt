@@ -1,0 +1,51 @@
+M-02: Aceptar prioridades de texto fuera del catálogo
+Archivo: mesa_ayuda/domain.py:21
+Original: if not isinstance(prioridad, str) or prioridad not in PRIORIDADES:
+Mutación: if not isinstance(prioridad, str):
+Comando: python -m pytest tests/semana7 -q --tb=short --junitxml=...
+.................FFFFFF.................F............................    [100%]
+================================== FAILURES ===================================
+____________ test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-AJENA] _____________
+tests\semana7\test_reglas.py:101: in test_r1_prioridades_invalidas
+    with pytest.raises(ValueError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+__________ test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-MAYUSCULA] ___________
+tests\semana7\test_reglas.py:101: in test_r1_prioridades_invalidas
+    with pytest.raises(ValueError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____________ test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-TILDE] _____________
+tests\semana7\test_reglas.py:101: in test_r1_prioridades_invalidas
+    with pytest.raises(ValueError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___________ test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-ESPACIOS] ___________
+tests\semana7\test_reglas.py:101: in test_r1_prioridades_invalidas
+    with pytest.raises(ValueError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____________ test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-VACIA] _____________
+tests\semana7\test_reglas.py:101: in test_r1_prioridades_invalidas
+    with pytest.raises(ValueError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___________ test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-BLANCOS] ____________
+tests\semana7\test_reglas.py:101: in test_r1_prioridades_invalidas
+    with pytest.raises(ValueError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_________________ test_r1_tabla_decision[S7-R1-DECISION-VVI] __________________
+tests\semana7\test_reglas.py:184: in test_r1_tabla_decision
+    with pytest.raises(ValueError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ===========================
+FAILED tests/semana7/test_reglas.py::test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-AJENA]
+FAILED tests/semana7/test_reglas.py::test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-MAYUSCULA]
+FAILED tests/semana7/test_reglas.py::test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-TILDE]
+FAILED tests/semana7/test_reglas.py::test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-ESPACIOS]
+FAILED tests/semana7/test_reglas.py::test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-VACIA]
+FAILED tests/semana7/test_reglas.py::test_r1_prioridades_invalidas[S7-R1-PRIORIDAD-BLANCOS]
+FAILED tests/semana7/test_reglas.py::test_r1_tabla_decision[S7-R1-DECISION-VVI]
+7 failed, 62 passed in 0.32s

@@ -1,0 +1,15 @@
+{
+  "fecha_entregable": "2026-11-29",
+  "nuevos": 69,
+  "historicos": 64,
+  "total": 133,
+  "cobertura_lineas_porcentaje": 82,
+  "mutaciones_detectadas": 3,
+  "revision_borrador": {
+    "conservadas": 4,
+    "corregidas": 4,
+    "descartadas": 1
+  },
+  "validacion_cliente": "Pendiente P-01/P-02/P-03",
+  "ejecucion_mutaciones_utc": "2026-11-28T21:47:54.275089+00:00"
+}
